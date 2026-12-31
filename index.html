@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monte Carlo π Estimation — Live Simulation</title>
+  <meta name="description" content="Interactive Monte Carlo dart-sampling simulation estimating π in real time." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="eyebrow">LAB-03 / PROBABILITY &amp; SIMULATION</span>
+      <h1>Monte Carlo π Estimation</h1>
+    </div>
+    <div class="actions">
+      <button id="themeBtn" type="button" class="btn">Day mode</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="scene" aria-label="Interactive Monte Carlo pi estimation"></canvas>
+    <div class="hud">
+      <div class="stat"><span class="k">ESTIMATE π̂</span><span id="statPi" class="v accent">3.1416</span></div>
+      <div class="stat"><span class="k">ABS ERROR</span><span id="statErr" class="v">0.0000</span></div>
+      <div class="stat"><span class="k">SAMPLES (N)</span><span id="statN" class="v">0</span></div>
+    </div>
+
+    <section class="panel" aria-label="Simulation controls">
+      <p class="desc">
+        Random uniform samples fall inside the dotted unit square. Points inside the inscribed
+        circle turn amber as <strong>π̂ = 4 × (inside / total)</strong> converges toward π.
+      </p>
+      <label class="control">
+        <span>Sampling rate: <strong id="rateVal">12 / frame</strong></span>
+        <input id="rateSlider" type="range" min="1" max="40" step="1" value="12" />
+      </label>
+      <div class="row">
+        <button id="burstBtn" type="button" class="btn btn-primary">+500 darts</button>
+        <button id="pauseBtn" type="button" class="btn">Pause</button>
+        <button id="resetBtn" type="button" class="btn">Reset</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="simulation.js"></script>
+</body>
+</html>

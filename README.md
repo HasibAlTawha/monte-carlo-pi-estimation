@@ -1,5 +1,7 @@
 # Monte Carlo π Estimation — Live Simulation
 
+![Monte Carlo π Estimation — Interactive Lab Simulation Preview](./assets/preview.jpg)
+
 An interactive HTML5 Canvas simulation estimating **π** using uniform random sampling inside a unit square and its inscribed circle.
 
 ## Statistical Concept
